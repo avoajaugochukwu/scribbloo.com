@@ -60,3 +60,8 @@ cloudflare-env.d.ts
 
 # build-time runtime index (scripts/build-runtime-index.ts)
 /lib/content/generated/
+
+# raw API caches: regenerable, local only
+research/**/raw/
+site-infra/**/raw/
+*dfs_raw*.json
