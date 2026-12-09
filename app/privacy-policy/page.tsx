@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/app/metadata';
+import { breadcrumbJsonLd, jsonLdScript } from '@/lib/jsonld';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -10,6 +11,12 @@ export const metadata: Metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-12">
+      {jsonLdScript(
+        breadcrumbJsonLd([
+          { label: 'Home', href: '/' },
+          { label: 'Privacy Policy', href: '/privacy-policy' },
+        ]),
+      )}
       <h1 className="text-retro font-display text-4xl font-extrabold mb-6">Privacy Policy</h1>
       <div className="rounded-[var(--radius)] border-2 border-ink bg-cream shadow-pop p-7 md:p-10 max-w-none space-y-4 leading-relaxed text-ink/85 [&_h2]:text-terracotta-deep [&_strong]:text-ink">
         <p>

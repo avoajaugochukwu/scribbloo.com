@@ -7,7 +7,8 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 
 import { getAllPostSlugs, getPostBySlug, getAllPosts } from '@/lib/content/blog';
 import { imageUrl } from '@/lib/images';
-import { baseUrl } from '@/app/metadata';
+import { baseUrl, pageMetadata } from '@/app/metadata';
+import { breadcrumbJsonLd, jsonLdScript } from '@/lib/jsonld';
 import { Badge } from '@/components/ui/badge';
 import { mdxComponents } from '@/components/mdx/MdxComponents';
 
@@ -42,29 +43,14 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     ? imageUrl({ kind: 'blog-featured', slug })
     : undefined;
 
-  return {
+  return pageMetadata({
     title: post.title,
-    description,
-    openGraph: {
-      title: post.title,
-      description,
-      type: 'article',
-      url: `${baseUrl}/blog/${slug}`,
-      ...(post.publishedAt ? { publishedTime: post.publishedAt } : {}),
-      ...(ogImage ? { images: [{ url: ogImage }] } : {}),
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    alternates: {
-      canonical: `${baseUrl}/blog/${slug}`,
-      languages: {
-        'en-US': `${baseUrl}/blog/${slug}`,
-        'x-default': `${baseUrl}/blog/${slug}`,
-      },
-    },
-  };
+    description: description ?? '',
+    path: `/blog/${slug}`,
+    type: 'article',
+    image: ogImage,
+    publishedTime: post.publishedAt ?? undefined,
+  });
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {
@@ -95,10 +81,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
     description: post.metaDescription ?? post.excerpt ?? undefined,
     ...(featuredImageUrl ? { image: `${baseUrl}${featuredImageUrl}` } : {}),
     ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-    author: {
-      '@type': 'Person',
-      name: author,
-    },
+    author: post.author
+      ? { '@type': 'Person', name: post.author }
+      : { '@type': 'Organization', name: 'Scribbloo', url: baseUrl },
     publisher: {
       '@type': 'Organization',
       name: 'Scribbloo',
@@ -115,10 +100,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   return (
     <article className="container mx-auto px-4 py-12 max-w-3xl">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLdScript(jsonLd)}
+      {jsonLdScript(
+        breadcrumbJsonLd([
+          { label: 'Home', href: '/' },
+          { label: 'Blog', href: '/blog' },
+          { label: post.title, href: `/blog/${slug}` },
+        ]),
+      )}
 
       <header className="mb-8">
         <h1 className="text-retro font-display text-4xl md:text-5xl font-extrabold mb-4 leading-tight text-balance">{post.title}</h1>

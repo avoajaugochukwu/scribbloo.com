@@ -50,3 +50,21 @@ export function docJsonLd({ kind, title, description, url, image, steps }: DocJs
     publisher: { '@type': 'Organization', name: 'Scribbloo', url: baseUrl },
   };
 }
+
+export function collectionPageJsonLd(name: string, path: string, items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    url: `${baseUrl}${path}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: `${baseUrl}${item.path}`,
+      })),
+    },
+  };
+}

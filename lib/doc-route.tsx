@@ -64,6 +64,9 @@ export function docRoute({ namespace, label, notFoundTitle }: DocSection) {
       description: doc.description ?? '',
       path: `${basePath}/${doc.slug}`,
       type: 'article',
+      image: doc.featuredImage
+        ? imageUrl({ kind: 'doc-featured', namespace: doc.namespace, slug: doc.slug })
+        : undefined,
     });
   }
 

@@ -18,6 +18,13 @@ const consolidatedBlogSlugs = [
 
 // Long-lived cache headers. On Workers, files in public/ and _next/static are
 // served by the assets binding, which ignores these; public/_headers repeats them there.
+const securityHeaders = [
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+];
+
 const cacheHeaders = [
   {
     source: '/(.*)\\.(jpg|jpeg|png|webp|svg|ico|gif)',
@@ -115,8 +122,11 @@ const nextConfig = {
       ...collectionAliasRedirects(),
     ];
   },
+  poweredByHeader: false,
+  // ~990 prerendered pages; the default 60 s per page times out on a busy machine.
+  staticPageGenerationTimeout: 180,
   async headers() {
-    return cacheHeaders;
+    return [...cacheHeaders, { source: '/(.*)', headers: securityHeaders }];
   },
 };
 

@@ -103,13 +103,13 @@
   --cream: #ffffff; /* white card surface */
   --cream-2: #fff4e2;
   --ink: #2c2a33; /* espresso — text + outlines */
-  --ink-soft: #6b6873;
-  --ink-faint: #9c99a3;
+  --ink-soft: #5c5965;
+  --ink-faint: #6e6b77;
   --line: #ece6da; /* soft rules */
   --line-strong: #2c2a33; /* the frame line */
 
   /* --- Crayon box — equal chroma/lightness, varied hue ----------------- */
-  --red: oklch(0.7 0.17 25);
+  --red: oklch(0.58 0.19 25);
   --orange: oklch(0.75 0.15 60);
   --yellow: oklch(0.84 0.13 92);
   --green: oklch(0.74 0.13 150);
@@ -119,8 +119,8 @@
   --pink: oklch(0.72 0.16 350);
 
   /* deeper variants for hover / legacy "-deep" aliases */
-  --red-deep: oklch(0.6 0.17 25);
-  --yellow-deep: oklch(0.74 0.13 84);
+  --red-deep: oklch(0.5 0.17 25);
+  --yellow-deep: oklch(0.6 0.13 84);
   --teal-deep: oklch(0.5 0.09 200);
 
   /* tints (soft fills behind line art / chips) */

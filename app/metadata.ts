@@ -40,23 +40,38 @@ export const metadata: Metadata = {
   }
 };
 
+const TITLE_SUFFIX = ' | Scribbloo';
+const TITLE_MAX = 65;
+
+/** Drop the brand suffix when it would push the title past what search results show. */
+export function fitTitle(title: string): Metadata['title'] {
+  return title.length + TITLE_SUFFIX.length > TITLE_MAX ? { absolute: title } : title;
+}
+
 export function pageMetadata({
   title,
   description,
   path,
   type = 'website',
+  image = '/og-image.png',
+  publishedTime,
 }: {
   title: string;
   description: string;
   path: string;
   type?: 'website' | 'article';
+  image?: string;
+  publishedTime?: string;
 }): Metadata {
   const url = `${baseUrl}${path}`;
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: 'Scribbloo', type },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph:
+      type === 'article'
+        ? { title, description, url, siteName: 'Scribbloo', type, images: [{ url: image }], publishedTime }
+        : { title, description, url, siteName: 'Scribbloo', type, images: [{ url: image }] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }

@@ -36,10 +36,7 @@ export async function relatedForDoc(doc: Doc): Promise<RelatedLink[]> {
 
 /** The how-to-draw tutorial for a collection's subject, if one exists. */
 export async function tutorialForCollection(node: CollectionNode): Promise<RelatedLink | null> {
-  const slugs = [node.pathSlugs.at(-1), ...node.category.aliases].filter((s): s is string => Boolean(s));
-  for (const slug of slugs) {
-    const doc = await getDoc('how-to-draw', slug);
-    if (doc) return { href: `/how-to-draw/${doc.slug}`, label: doc.title };
-  }
-  return null;
+  const slugs = new Set([node.pathSlugs.at(-1), ...node.category.aliases]);
+  const doc = (await getDocs('how-to-draw')).find((d) => slugs.has(d.slug));
+  return doc ? { href: `/how-to-draw/${doc.slug}`, label: doc.title } : null;
 }

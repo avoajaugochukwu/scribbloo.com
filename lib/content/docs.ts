@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { cache } from 'react';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -43,7 +44,7 @@ export interface Doc extends DocFrontmatter {
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content');
 
-async function readAll(sub: string): Promise<Doc[]> {
+const readAll = cache(async (sub: string): Promise<Doc[]> => {
   const dir = path.join(CONTENT_ROOT, sub);
   let names: string[];
   try {
@@ -64,7 +65,7 @@ async function readAll(sub: string): Promise<Doc[]> {
     docs.push({ ...parsed.data, namespace: sub, body: content.trim() });
   }
   return docs;
-}
+});
 
 export async function getDocs(sub: string): Promise<Doc[]> {
   const docs = await readAll(sub);

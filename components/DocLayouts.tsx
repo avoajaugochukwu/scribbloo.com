@@ -7,6 +7,7 @@ import { mdxComponents } from '@/components/mdx/MdxComponents';
 import { imageUrl } from '@/lib/images';
 import type { Doc } from '@/lib/content/docs';
 import type { RelatedLink } from '@/lib/content/related';
+import { breadcrumbJsonLd, collectionPageJsonLd, jsonLdScript } from '@/lib/jsonld';
 
 /**
  * Shared index + article layouts for the flat doc namespaces
@@ -81,10 +82,19 @@ export function DocIndex({
 
   return (
     <div className="container mx-auto px-4 pb-8 md:pb-12">
+      {docs.length > 0 &&
+        jsonLdScript(
+          collectionPageJsonLd(
+            title,
+            basePath,
+            docs.map((d) => ({ name: d.title, path: `${basePath}/${d.slug}` })),
+          ),
+        )}
+      {jsonLdScript(breadcrumbJsonLd(crumbs))}
       <PageBreadcrumb items={crumbs} />
       <PageHeading title={title} subtitle={subtitle} className="mb-8 md:mb-10" />
       {docs.length === 0 ? (
-        <p className="text-center text-muted-foreground">Nothing here yet — check back soon!</p>
+        <p className="text-center text-muted-foreground">Nothing here yet. Check back soon.</p>
       ) : (
         groups.map((group) => (
           <section key={group.name ?? 'all'} className="mb-12">
@@ -112,7 +122,8 @@ export function DocArticle({ doc, crumbs, related }: { doc: Doc; crumbs: CrumbIt
   return (
     <div className="container mx-auto px-4 pb-8 md:pb-12">
       <PageBreadcrumb items={crumbs} />
-      <PageHeading title={doc.title} subtitle={doc.subtitle ?? undefined} className="mb-8 md:mb-10" />
+      {doc.subtitle && <span className="eyebrow mb-3 block text-center">{doc.subtitle}</span>}
+      <PageHeading title={doc.title} className="mb-8 md:mb-10" />
       {heroUrl && (
         <div className="retro-frame shadow-pop-lg mx-auto mb-10 max-w-3xl overflow-hidden p-2">
           <Image
