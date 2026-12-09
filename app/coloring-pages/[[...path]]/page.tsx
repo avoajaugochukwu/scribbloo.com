@@ -7,7 +7,7 @@ import { baseUrl, pageMetadata } from '@/app/metadata';
 import { jsonLdScript, breadcrumbJsonLd } from '@/lib/jsonld';
 import { tutorialForCollection } from '@/lib/content/related';
 import { imageUrl } from '@/lib/images';
-import { isRecent } from '@/lib/utils';
+import { coloringPageName, isRecent } from '@/lib/utils';
 import PageBreadcrumb, { type CrumbItem } from '@/components/PageBreadcrumb';
 import OtherDetails from '@/components/seo-details/OtherDetails';
 import CategoryRail from '@/components/CategoryRail';
@@ -305,7 +305,7 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-12 lg:px-7">
-      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'ImageObject', name: `${page.title} Coloring Page`, description: page.description || `${page.title} free printable coloring page.`, contentUrl: `${baseUrl}${fullUrl}`, url: `${baseUrl}${leaf.href}` })}
+      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'ImageObject', name: coloringPageName(page.title), description: page.description || `${page.title} free printable coloring page.`, contentUrl: `${baseUrl}${fullUrl}`, url: `${baseUrl}${leaf.href}` })}
       {jsonLdScript(breadcrumbJsonLd(crumbs))}
       {(() => { const f = faqPagejsonLdScript(page.seoDetails?.faqs); return f && jsonLdScript(f); })()}
       <PageBreadcrumb items={crumbs} />
@@ -319,7 +319,7 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
         {/* Info */}
         <div>
           <span className="eyebrow text-red">{subjectName}</span>
-          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{/coloring/i.test(page.title) ? page.title : `${page.title} Coloring Page`}</h1>
+          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{coloringPageName(page.title)}</h1>
           <p className="mt-3 text-lg font-semibold text-ink-soft">{coloringPageIntro(page)}</p>
 
           <div className="mt-6 grid grid-cols-2 gap-3.5">
@@ -399,8 +399,9 @@ function collectionTitle(name: string, count: number) {
 }
 
 function leafTitle(name: string) {
-  const full = `${name} Coloring Page (Free Printable PDF)`;
-  return full.length <= TITLE_MAX ? full : `${name} Coloring Page`;
+  const base = coloringPageName(name);
+  const full = `${base} (Free Printable PDF)`;
+  return full.length <= TITLE_MAX ? full : base;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -27,3 +27,8 @@ export function generateSlug(text: string): string {
     .replace(/^-+/, '')             // Trim - from start of text
     .replace(/-+$/, '');            // Trim - from end of text
 }
+
+/** "Elf Coloring Maze Activity" stays as is; "Elf" becomes "Elf Coloring Page". */
+export function coloringPageName(title: string): string {
+  return /coloring/i.test(title) ? title : `${title} Coloring Page`;
+}
