@@ -6,6 +6,7 @@ import PageHeading from '@/components/PageHeading';
 import { mdxComponents } from '@/components/mdx/MdxComponents';
 import { imageUrl } from '@/lib/images';
 import type { Doc } from '@/lib/content/docs';
+import type { RelatedLink } from '@/lib/content/related';
 
 /**
  * Shared index + article layouts for the flat doc namespaces
@@ -104,7 +105,7 @@ export function DocIndex({
   );
 }
 
-export function DocArticle({ doc, crumbs }: { doc: Doc; crumbs: CrumbItem[] }) {
+export function DocArticle({ doc, crumbs, related }: { doc: Doc; crumbs: CrumbItem[]; related: RelatedLink[] }) {
   const heroUrl = doc.featuredImage
     ? imageUrl({ kind: 'doc-featured', namespace: doc.namespace, slug: doc.slug })
     : null;
@@ -133,6 +134,23 @@ export function DocArticle({ doc, crumbs }: { doc: Doc; crumbs: CrumbItem[] }) {
           <p className="mt-6 italic text-muted-foreground">Full content coming soon.</p>
         )}
       </article>
+      {related.length > 0 && (
+        <nav aria-label="Related pages" className="mx-auto mt-12 max-w-2xl">
+          <h2 className="eyebrow mb-4 text-lg font-bold tracking-wide text-ink-soft">Keep going</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {related.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="pressable shadow-pop-sm block rounded-[var(--radius)] border-2 border-ink bg-card px-4 py-3 font-display font-semibold hover:text-terracotta"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }

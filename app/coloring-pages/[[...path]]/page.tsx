@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { baseUrl, pageMetadata } from '@/app/metadata';
 import { jsonLdScript, breadcrumbJsonLd } from '@/lib/jsonld';
+import { tutorialForCollection } from '@/lib/content/related';
 import { imageUrl } from '@/lib/images';
 import { isRecent } from '@/lib/utils';
 import PageBreadcrumb, { type CrumbItem } from '@/components/PageBreadcrumb';
@@ -119,6 +120,7 @@ async function CollectionView({
   const crumbs = crumbsFromAncestors(ancestors);
   const pageHref = (p: number) => (p <= 1 ? node.href : `${node.href}/page/${p}`);
   const { themes, counts } = await getRootHub();
+  const tutorial = await tutorialForCollection(node);
   const now = Date.now();
 
   const collectionJsonLd = {
@@ -149,6 +151,17 @@ async function CollectionView({
         {leaves.length > 0 && (
           <p className="mt-2 font-display text-base font-semibold text-ink-soft">
             {leaves.length} free printable {leaves.length === 1 ? 'page' : 'pages'} · download the PDF and print at home
+          </p>
+        )}
+        {page === 1 && c.seoDetails && c.description && (
+          <p className="mt-4 max-w-[70ch] text-lg leading-relaxed text-ink/80">{c.description}</p>
+        )}
+        {tutorial && (
+          <p className="mt-3 font-semibold">
+            Want to draw one yourself?{' '}
+            <Link href={tutorial.href} className="link-arrow inline-flex text-teal-deep">
+              {tutorial.label}
+            </Link>
           </p>
         )}
       </header>

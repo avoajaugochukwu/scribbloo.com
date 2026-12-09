@@ -17,3 +17,36 @@ export function breadcrumbJsonLd(items: CrumbItem[]) {
     })),
   };
 }
+
+interface DocJsonLdInput {
+  kind: 'howto' | 'article';
+  title: string;
+  description: string | null;
+  url: string;
+  image: string | null;
+  steps: string[];
+}
+
+export function docJsonLd({ kind, title, description, url, image, steps }: DocJsonLdInput) {
+  const base = {
+    '@context': 'https://schema.org',
+    name: title,
+    description: description ?? undefined,
+    url,
+    image: image ?? undefined,
+  };
+  if (kind === 'howto' && steps.length > 0) {
+    return {
+      ...base,
+      '@type': 'HowTo',
+      step: steps.map((name, i) => ({ '@type': 'HowToStep', position: i + 1, name, text: name })),
+    };
+  }
+  return {
+    ...base,
+    '@type': 'Article',
+    headline: title,
+    author: { '@type': 'Organization', name: 'Scribbloo', url: baseUrl },
+    publisher: { '@type': 'Organization', name: 'Scribbloo', url: baseUrl },
+  };
+}

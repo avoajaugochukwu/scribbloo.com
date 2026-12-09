@@ -80,3 +80,8 @@ export async function getDocSlugs(sub: string): Promise<string[]> {
   const docs = await readAll(sub);
   return docs.map((d) => d.slug);
 }
+
+/** Step names from "### Step N: <name>" headings in a tutorial body. */
+export function docSteps(doc: Doc): string[] {
+  return [...doc.body.matchAll(/^###\s+Step\s+\d+:\s*(.+)$/gm)].map((m) => m[1].trim());
+}
