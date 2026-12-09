@@ -17,5 +17,7 @@
     "triggerUuid": "9a3ae828-4c51-4011-b3a0-f226c8c1e5e3",
     "workersDev": "scribbloo-com.avoajacharles.workers.dev",
     "releaseHook": true
-  }
+  },
+  "cadence": "off",
+  "cadenceNote": "Revived 2026-12-09; set weekly after the 2026-12-19 review (schedule rows S58-S60)"
 }
