@@ -43,8 +43,7 @@ The site is being redesigned for scale (50 → 1,000+ pages). The canonical refe
   `cute-halloween-pumpkin-coloring-page`, not `pumpkin`). Convention: `image` =
   leaf slug + `-coloring-page`, set automatically by `writeColoringPage`. The
   **URL slug (the link) stays short** — this is the image name only. Alt text is
-  centralized in `coloringPageAlt()` (`lib/alt.ts`): `Printable hand-drawn <title>
-  coloring page[ for <audience>]` — never hand-write alt on coloring images, use
+  centralized in `coloringPageAlt()` (`lib/alt.ts`): `<title> coloring page[ for <audience>]: <scene from the description>` — never hand-write alt on coloring images, use
   the helper (card + detail both do). See `plan/image-pipeline.md`.
 - **Sitemap (`app/sitemap.ts`) is auto-derived** from the content tree — new collections/leaves/facets/tutorials/listicles/tools/posts appear with no edit. Only a new top-level *namespace* or *static page* needs a one-line edit there. Never hand-add content URLs; never list paginated/alias/non-canonical URLs; never use `new Date()`/`Date.now()` for `lastModified`. Full rules are in that file's header.
 

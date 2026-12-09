@@ -52,7 +52,7 @@ This is already enforced and documented in [`image-pipeline.md`](image-pipeline.
   (`cute-halloween-pumpkin-coloring-page`, never `pumpkin` or `IMG_0041`). The `image` key is the
   served folder name, so it's part of the image URL.
 - **Alt text** is centralized in `coloringPageAlt()` (`lib/alt.ts`):
-  `Printable hand-drawn <title> coloring page[ for <audience>]`. Never hand-write alt on a coloring
+  `<title> coloring page[ for <audience>]: <scene from the description>`. Never hand-write alt on a coloring
   image — both the card and the detail page call the helper.
 - **Add a visible caption** below the image preview on the detail page. *(GAP — not yet rendered.)*
   A short human caption ("Free printable T-Rex coloring page — bold outlines, US Letter / A4") adds

@@ -1,14 +1,7 @@
 /**
- * Single source of truth for coloring-page image ALT text.
- *
- * Alt text is a real SEO + accessibility signal, so it should be descriptive —
- * the full long-tail phrase, e.g. "Printable hand-drawn unicorn coloring page
- * for kids", not just "unicorn". Both the grid card and the detail page go
- * through this so the wording stays consistent.
- *
- * Shape: `Printable hand-drawn <title> coloring page[ for <audience>]`, where the
- * audience suffix is derived from the leaf's tags (kids / adults) and omitted
- * when no audience tag is present.
+ * Single source of truth for coloring-page image alt text (grid card + detail page).
+ * Shape: `<title> coloring page[ for <audience>]: <scene>`. The scene is the leaf
+ * description minus its "…, a <x> coloring page." tail, so the alt says what is drawn.
  */
 import type { ColoringPage } from '@/lib/content/types';
 
@@ -19,7 +12,26 @@ const AUDIENCE: Record<string, string> = {
   adult: 'for adults',
 };
 
-export function coloringPageAlt(page: Pick<ColoringPage, 'title' | 'tags'>): string {
+const ALT_MAX = 160;
+
+function scene(description: string | null | undefined): string {
+  if (!description) return '';
+  let s = description.trim().split(/(?<=\.)\s/)[0].replace(/\.$/, '');
+  if (/coloring page$/i.test(s)) {
+    const cut = Math.max(s.lastIndexOf(', a '), s.lastIndexOf(', an '), s.lastIndexOf(', the '));
+    if (cut > 0) s = s.slice(0, cut);
+  }
+  s = s.replace(/^(\S+\s){0,5}?\S*\s?coloring page(:|\sof|\swith)?\s*/i, '');
+  return s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
+}
+
+export function coloringPageAlt(page: Pick<ColoringPage, 'title' | 'tags' | 'description'>): string {
   const audience = page.tags.map((t) => AUDIENCE[t.toLowerCase()]).find(Boolean);
-  return `Printable hand-drawn ${page.title} coloring page${audience ? ` ${audience}` : ''}`;
+  const head = `${page.title} coloring page${audience ? ` ${audience}` : ''}`;
+  const detail = scene(page.description);
+  const full = detail ? `${head}: ${detail}` : head;
+  if (full.length <= ALT_MAX) return full;
+  const clipped = full.slice(0, ALT_MAX);
+  const comma = clipped.lastIndexOf(', ');
+  return comma > head.length ? clipped.slice(0, comma) : clipped.slice(0, clipped.lastIndexOf(' '));
 }

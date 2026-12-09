@@ -26,9 +26,7 @@ convention the key = the leaf slug + `-coloring-page`, set automatically by
 `writeColoringPage` — don't hand-author it.
 
 **Alt text — also descriptive, from one helper.** Coloring-image `alt` is
-centralized in `coloringPageAlt()` (`lib/alt.ts`): `Printable hand-drawn <title>
-coloring page[ for <audience>]` (e.g. *"Printable hand-drawn unicorn coloring page
-for kids"*; audience comes from the leaf's `kids`/`adults` tags). Both the grid
+centralized in `coloringPageAlt()` (`lib/alt.ts`): `<title> coloring page[ for <audience>]: <scene from the description>`. Both the grid
 card and the detail page use it — never hand-write `alt` on a coloring image.
 
 Categories use `public/images/categories/<slug>/hero.webp` + `thumb.webp`.
