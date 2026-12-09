@@ -319,7 +319,7 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
         {/* Info */}
         <div>
           <span className="eyebrow text-red">{subjectName}</span>
-          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{page.title} Coloring Page</h1>
+          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{/coloring/i.test(page.title) ? page.title : `${page.title} Coloring Page`}</h1>
           <p className="mt-3 text-lg font-semibold text-ink-soft">{coloringPageIntro(page)}</p>
 
           <div className="mt-6 grid grid-cols-2 gap-3.5">
