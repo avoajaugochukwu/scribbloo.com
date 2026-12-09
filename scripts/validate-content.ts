@@ -70,6 +70,21 @@ function walk(absDir: string, rel: string[]) {
     if (!CDN) checkImage(leaf.image, `${here}/${e.name}`);
   }
 
+  // a child's alias must not be a real sibling URL or another child's alias (308 loops: dog <-> puppy, 2026-12)
+  const taken = new Set([...dirNames, ...leafFiles.map((e) => e.name.slice(0, -4))]);
+  const aliasOwner = new Map<string, string>();
+  for (const name of dirNames) {
+    const cat = path.join(absDir, name, '_category.mdx');
+    if (!fs.existsSync(cat)) continue;
+    const { aliases } = matter(fs.readFileSync(cat, 'utf8')).data;
+    for (const alias of Array.isArray(aliases) ? aliases : []) {
+      if (alias !== name && taken.has(alias)) E(`${here}/${name}: alias "${alias}" is a real sibling page; it would redirect away from it`);
+      const owner = aliasOwner.get(alias);
+      if (owner && owner !== name) E(`${here}/${name}: alias "${alias}" is also an alias of ${owner}`);
+      aliasOwner.set(alias, name);
+    }
+  }
+
   for (const name of dirNames) walk(path.join(absDir, name), [...rel, name]);
 }
 
