@@ -1,15 +1,16 @@
 import { Metadata } from 'next';
-import { baseUrl } from '@/app/metadata';
+import { pageMetadata } from '@/app/metadata';
 import { getDocs } from '@/lib/content/docs';
 import { DocIndex } from '@/components/DocLayouts';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: 'Free Coloring & Drawing Tools | Scribbloo',
-  description: 'Free tools to turn photos into coloring pages, generate drawing ideas, and make your own coloring books.',
-  alternates: { canonical: `${baseUrl}/tools` },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Free Coloring and Drawing Tools',
+  description:
+    'Free Scribbloo tools for coloring and drawing. The first tools are on the way. Until then, print free coloring pages or try a step by step drawing tutorial.',
+  path: '/tools',
+});
 
 export default async function ToolsIndex() {
   const docs = await getDocs('tools');

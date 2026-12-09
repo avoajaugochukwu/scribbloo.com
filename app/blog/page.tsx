@@ -3,27 +3,18 @@ import { format } from 'date-fns';
 
 import { getAllPosts } from '@/lib/content/blog';
 import { imageUrl } from '@/lib/images';
-import { baseUrl } from '@/app/metadata';
+import { pageMetadata } from '@/app/metadata';
 import { BlogPostCard } from '@/components/BlogPostCard';
 import PageHeading from '@/components/PageHeading';
 
 const FALLBACK_IMAGE = '/og-image.png';
 
-export const metadata: Metadata = {
-  title: 'Blog | Scribbloo',
+export const metadata: Metadata = pageMetadata({
+  title: 'Drawing Ideas and Coloring Blog',
   description:
-    'Drawing ideas, beginner sketching tutorials, and printable coloring inspiration from the Scribbloo team.',
-  alternates: {
-    canonical: `${baseUrl}/blog`,
-  },
-  openGraph: {
-    title: 'Blog | Scribbloo',
-    description:
-      'Drawing ideas, beginner sketching tutorials, and printable coloring inspiration from the Scribbloo team.',
-    url: `${baseUrl}/blog`,
-    type: 'website',
-  },
-};
+    'Easy drawing ideas for beginners and kids, holiday doodles, and coloring printables, written to get you from blank page to finished picture.',
+  path: '/blog',
+});
 
 export default async function BlogIndex() {
   const posts = await getAllPosts();

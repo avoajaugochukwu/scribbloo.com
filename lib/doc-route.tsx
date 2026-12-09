@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { baseUrl } from '@/app/metadata';
+import { pageMetadata } from '@/app/metadata';
 import { getDoc, getDocSlugs } from '@/lib/content/docs';
 import { DocArticle } from '@/components/DocLayouts';
 
@@ -41,12 +41,12 @@ export function docRoute({ namespace, label, notFoundTitle }: DocSection) {
     const { slug } = await params;
     const doc = await getDoc(namespace, slug);
     if (!doc) return { title: notFoundTitle };
-    const url = `${baseUrl}${basePath}/${doc.slug}`;
-    return {
-      title: `${doc.title} | Scribbloo`,
-      description: doc.description ?? undefined,
-      alternates: { canonical: url },
-    };
+    return pageMetadata({
+      title: doc.title,
+      description: doc.description ?? '',
+      path: `${basePath}/${doc.slug}`,
+      type: 'article',
+    });
   }
 
   return { generateStaticParams, Page, generateMetadata };

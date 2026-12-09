@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/app/metadata';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Scribbloo',
-  description: 'Read the Privacy Policy for Scribbloo.',
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: 'How Scribbloo handles your data: what we collect when you visit, print or download a coloring page, and the analytics we use.',
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

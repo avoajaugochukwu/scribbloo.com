@@ -110,6 +110,8 @@ const nextConfig = {
       })),
       // Drawing-ideas synonym folds: one canonical listicle, 308 the synonym slug.
       { source: '/drawing-ideas/autumn', destination: '/drawing-ideas/fall', permanent: true },
+      // Pre-2026 flat category URL that still has Google impressions.
+      { source: '/coloring-pages/unicorn', destination: '/coloring-pages/fantasy/unicorn', permanent: true },
       ...collectionAliasRedirects(),
     ];
   },

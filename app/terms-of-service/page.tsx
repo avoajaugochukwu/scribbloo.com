@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/app/metadata';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | Scribbloo',
-  description: 'Read the Terms of Service for Scribbloo.',
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms of Service',
+  description: 'The terms for using Scribbloo, including how you may print and share our free coloring pages and drawing tutorials.',
+  path: '/terms-of-service',
+});
 
 export default function TermsOfServicePage() {
   return (

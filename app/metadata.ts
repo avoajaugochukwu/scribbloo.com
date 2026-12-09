@@ -8,18 +8,10 @@ export const metadata: Metadata = {
     template: '%s | Scribbloo',
     default: 'Scribbloo - Fun Coloring Pages for Kids & Adults',
   },
-  description: 'Free printable coloring pages for kids and adults — animals, unicorns, mandalas, and more. Download, print, and color. New pages added every week.',
-  alternates: {
-    canonical: baseUrl,
-    languages: {
-      'en-US': baseUrl,
-      'x-default': baseUrl
-    },
-  },
+  description: 'Free printable coloring pages for kids and adults: animals, unicorns, mandalas and more. Download the PDF, print it, and color.',
   openGraph: {
     title: "Scribbloo - Fun Coloring Pages for Kids & Adults",
-    description: "Free printable coloring pages for kids and adults — animals, unicorns, mandalas, and more. Download, print, and color. New pages added every week.",
-    url: "https://scribbloo.com",
+    description: "Free printable coloring pages for kids and adults: animals, unicorns, mandalas and more. Download the PDF, print it, and color.",
     siteName: "Scribbloo",
     images: [
       {
@@ -34,12 +26,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Scribbloo - Fun Coloring Pages for Kids & Adults",
-    description: "Free printable coloring pages for kids and adults — animals, unicorns, mandalas, and more. Download, print, and color. New pages added every week.",
+    description: "Free printable coloring pages for kids and adults: animals, unicorns, mandalas and more. Download the PDF, print it, and color.",
     images: ["/og-image.png"],
   },
   robots: {
-    index: true, // Allow indexing
-    follow: true, // Allow following links
+    index: true,
+    follow: true,
   },
   icons: {
     icon: "/favicon.ico",
@@ -48,26 +40,23 @@ export const metadata: Metadata = {
   }
 };
 
-export const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Scribbloo',
-  description: 'Free printable coloring pages for kids and adults — animals, unicorns, mandalas, and more. Download, print, and color. New pages added every week.',
-  url: baseUrl,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Scribbloo',
-    logo: {
-      '@type': 'ImageObject',
-      url: `${baseUrl}/logo.png`
-    }
-  }
-};
+export function pageMetadata({
+  title,
+  description,
+  path,
+  type = 'website',
+}: {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'website' | 'article';
+}): Metadata {
+  const url = `${baseUrl}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: 'Scribbloo', type },
+    twitter: { card: 'summary_large_image', title, description },
+  };
+}
