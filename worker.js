@@ -10,6 +10,13 @@ const LOCAL = new Set(["localhost", "127.0.0.1"]);
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/robots.txt") {
+      return new Response("User-agent: *\nAllow: /", { headers: { "Content-Type": "text/plain" } });
+    }
+    return new Response("<!doctype html><title>Closed</title><p>This site has closed.</p>", {
+      status: 410,
+      headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "no-store" },
+    });
     if (url.hostname !== DOMAIN && !LOCAL.has(url.hostname)) {
       url.protocol = "https:";
       url.hostname = DOMAIN;
