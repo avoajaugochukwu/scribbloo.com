@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import { baseUrl, pageMetadata } from '@/app/metadata';
 import { jsonLdScript, breadcrumbJsonLd } from '@/lib/jsonld';
-import { tutorialForCollection } from '@/lib/content/related';
+import { relatedCollections, tutorialForCollection } from '@/lib/content/related';
 import { imageUrl } from '@/lib/images';
 import { coloringPageName, isRecent } from '@/lib/utils';
 import PageBreadcrumb, { type CrumbItem } from '@/components/PageBreadcrumb';
@@ -122,6 +122,7 @@ async function CollectionView({
   const pageHref = (p: number) => (p <= 1 ? node.href : `${node.href}/page/${p}`);
   const { themes, counts } = await getRootHub();
   const tutorial = await tutorialForCollection(node);
+  const related = await relatedCollections(node);
   const now = Date.now();
 
   const collectionJsonLd = {
@@ -163,6 +164,19 @@ async function CollectionView({
             <Link href={tutorial.href} className="link-arrow inline-flex text-teal-deep">
               {tutorial.label}
             </Link>
+          </p>
+        )}
+        {related.length > 0 && (
+          <p className="mt-3 font-semibold">
+            See also:{' '}
+            {related.map((r, i) => (
+              <span key={r.href}>
+                {i > 0 && ' · '}
+                <Link href={r.href} className="link-arrow inline-flex text-teal-deep">
+                  {r.label}
+                </Link>
+              </span>
+            ))}
           </p>
         )}
       </header>

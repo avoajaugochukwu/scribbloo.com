@@ -63,6 +63,8 @@ export const categorySchema = z.object({
    * content/facets/ is a facet. These two fields remain: */
   /** synonym slugs that 308-redirect into this collection's canonical path. */
   aliases: z.array(z.string()).default([]),
+  /** sibling collections to link as "See also", as paths under content/coloring-pages (e.g. 'animals/puppy'). */
+  related: z.array(z.string()).default([]),
   /** facets only (content/facets/*.mdx): the leaf tag this landing aggregates (e.g. 'kids'). */
   facetTag: z.string().nullable().default(null),
 });

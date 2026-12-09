@@ -40,3 +40,12 @@ export async function tutorialForCollection(node: CollectionNode): Promise<Relat
   const doc = (await getDocs('how-to-draw')).find((d) => slugs.has(d.slug));
   return doc ? { href: `/how-to-draw/${doc.slug}`, label: doc.title } : null;
 }
+
+/** Collections a collection names in its `related` frontmatter, in listed order. */
+export async function relatedCollections(node: CollectionNode): Promise<RelatedLink[]> {
+  const nodes = await getAllCollectionNodes();
+  return node.category.related.flatMap((path) => {
+    const target = nodes.find((n) => n.pathSlugs.join('/') === path);
+    return target ? [{ href: target.href, label: `${target.category.name} coloring pages` }] : [];
+  });
+}

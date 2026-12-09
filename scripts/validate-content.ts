@@ -47,6 +47,9 @@ function walk(absDir: string, rel: string[]) {
     const { data } = matter(fs.readFileSync(path.join(absDir, '_category.mdx'), 'utf8'));
     const parsed = categorySchema.safeParse({ ...data, slug: data.slug ?? rel[rel.length - 1] });
     if (!parsed.success) E(`${here}/_category.mdx: invalid frontmatter — ${fmtZod(parsed.error)}`);
+    for (const target of parsed.success ? parsed.data.related : []) {
+      if (!fs.existsSync(path.join(CP, target, '_category.mdx'))) E(`${here}/_category.mdx: related "${target}" is not a collection`);
+    }
     for (const k of ['parent', 'kind']) {
       if (k in data) W(`${here}/_category.mdx: old-model field "${k}:" present — the folder defines the tree now; remove it`);
     }
