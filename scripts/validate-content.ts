@@ -112,6 +112,20 @@ if (fs.existsSync(FAC)) {
   }
 }
 
+// doc namespaces + blog: frontmatter must parse (a YAML error here used to drop pages silently)
+for (const sub of ['how-to-draw', 'drawing-ideas', 'tools', 'blog']) {
+  const dir = path.join(ROOT, 'content', sub);
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.mdx'))) {
+    try {
+      const { data } = matter(fs.readFileSync(path.join(dir, f), 'utf8'));
+      if (!data.title) E(`${sub}/${f}: missing title`);
+    } catch (error) {
+      E(`${sub}/${f}: frontmatter does not parse: ${(error as Error).message.split('\n')[0]}`);
+    }
+  }
+}
+
 for (const w of warnings) console.warn(`  ⚠ ${w}`);
 for (const e of errors) console.error(`  ✖ ${e}`);
 console.log(`\ncontent validation: ${errors.length} error(s), ${warnings.length} warning(s)`);

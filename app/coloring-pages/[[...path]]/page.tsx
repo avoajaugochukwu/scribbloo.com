@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { baseUrl } from '@/app/metadata';
+import { baseUrl, pageMetadata } from '@/app/metadata';
 import { imageUrl } from '@/lib/images';
 import { isRecent } from '@/lib/utils';
 import PageBreadcrumb, { type CrumbItem } from '@/components/PageBreadcrumb';
@@ -33,12 +33,7 @@ export const dynamic = 'force-static';
 const SUBCAT_TINTS = ['bg-yellow-t', 'bg-teal-t', 'bg-pink-t', 'bg-purple-t', 'bg-orange-t', 'bg-green-t', 'bg-blue-t', 'bg-red-t'];
 
 export async function generateStaticParams() {
-  try {
-    return [{ path: [] as string[] }, ...(await getAllColoringParams())];
-  } catch (error) {
-    console.error('[coloring-pages] generateStaticParams failed:', error);
-    return [{ path: [] as string[] }];
-  }
+  return [{ path: [] as string[] }, ...(await getAllColoringParams())];
 }
 
 interface PageProps {
@@ -167,7 +162,7 @@ async function CollectionView({
         <h1 className="font-display text-[clamp(34px,4.2vw,52px)] font-semibold">{c.name} Coloring Pages</h1>
         {leaves.length > 0 && (
           <p className="mt-2 font-display text-base font-semibold text-ink-soft">
-            {leaves.length} free printable {leaves.length === 1 ? 'page' : 'pages'} · print at home or color online
+            {leaves.length} free printable {leaves.length === 1 ? 'page' : 'pages'} · download the PDF and print at home
           </p>
         )}
       </header>
@@ -342,12 +337,6 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
           <div className="mt-6 flex flex-col gap-3">
             <DownloadActions imageUrl={originalUrl} filename={downloadFilename} />
             <div className="flex flex-wrap gap-3 [&>*]:flex-1">
-              <Link
-                href="/tools"
-                className="pressable shadow-pop-sm inline-flex items-center justify-center gap-2 rounded-full border-[2.5px] border-ink bg-teal px-5 py-3 font-display text-base font-semibold text-cream"
-              >
-                Color online
-              </Link>
               <FavoriteButton id={leaf.href} variant="button" />
             </div>
           </div>
@@ -405,14 +394,27 @@ export default async function ColoringPagesCatchAll({ params }: PageProps) {
   }
 }
 
+const TITLE_MAX = 50; // " | Scribbloo" brings it to ~60
+
+function collectionTitle(name: string, count: number) {
+  const full = `${name} Coloring Pages: ${count} Free Printable PDFs`;
+  return count > 1 && full.length <= TITLE_MAX ? full : `${name} Coloring Pages (Free Printable)`;
+}
+
+function leafTitle(name: string) {
+  const full = `${name} Coloring Page (Free Printable PDF)`;
+  return full.length <= TITLE_MAX ? full : `${name} Coloring Page`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const parts = (await params).path ?? [];
   if (parts.length === 0) {
-    return {
-      title: 'Browse Coloring Pages by Theme | Scribbloo',
-      description: 'Browse every coloring page theme — animals, characters, holidays, fantasy and more. Free, high-quality printables for kids and adults.',
-      alternates: { canonical: `${baseUrl}/coloring-pages` },
-    };
+    return pageMetadata({
+      title: 'Free Printable Coloring Pages by Theme',
+      description:
+        'Free printable coloring pages by theme: animals, holidays, fantasy, vehicles, patterns and more. Every page downloads as a PDF for US Letter or A4.',
+      path: '/coloring-pages',
+    });
   }
 
   const r = await resolvePath(parts);
@@ -420,7 +422,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (r.type === 'collection') {
     const c = r.node.category;
     const url = `${baseUrl}${r.node.href}${r.page > 1 ? `/page/${r.page}` : ''}`;
-    const title = r.page > 1 ? `${c.name} Coloring Pages - Page ${r.page}` : `${c.name} Coloring Pages - Free Printable Sheets`;
+    const title = r.page > 1 ? `${c.name} Coloring Pages - Page ${r.page}` : collectionTitle(c.name, r.leaves.length);
     const description = c.seoMetaDescription || c.description || '';
     const ogImageUrl = c.heroImage ? `${baseUrl}${imageUrl({ kind: 'category-hero', slug: c.slug })}` : undefined;
     return {
@@ -435,7 +437,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (r.type === 'leaf') {
     const page = r.leaf.page;
     const canonical = `${baseUrl}${r.leaf.href}`;
-    const title = `${page.title} Coloring Page - Free Printable`;
+    const title = leafTitle(page.title);
     const description = page.description || `Download and print the free ${page.title} coloring page.`;
     const ogImageUrl = `${baseUrl}${imageUrl({ kind: 'coloring-page', slug: page.image, variant: 'full' })}`;
     return {
