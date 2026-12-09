@@ -17,7 +17,7 @@ export default async function HowToDrawIndex() {
   return (
     <DocIndex
       title="How to Draw"
-      subtitle="Step-by-step drawing tutorials for every skill level."
+      subtitle="How to draw animals, people, flowers and cars with easy step by step drawing tutorials. Each one starts with simple shapes, so kids and beginners can follow along."
       basePath="/how-to-draw"
       docs={docs}
       crumbs={[

@@ -25,6 +25,12 @@ function scene(description: string | null | undefined): string {
   return s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
 }
 
+/** Visible first line on a leaf: the keyword ("<title> coloring page") followed by what is drawn. */
+export function coloringPageIntro(page: Pick<ColoringPage, 'title' | 'description'>): string {
+  const detail = scene(page.description);
+  return detail ? `${page.title} coloring page: ${detail}.` : `${page.title} coloring page, free to download as a PDF and print.`;
+}
+
 export function coloringPageAlt(page: Pick<ColoringPage, 'title' | 'tags' | 'description'>): string {
   const audience = page.tags.map((t) => AUDIENCE[t.toLowerCase()]).find(Boolean);
   const head = `${page.title} coloring page${audience ? ` ${audience}` : ''}`;

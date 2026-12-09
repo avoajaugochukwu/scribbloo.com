@@ -18,7 +18,7 @@ import ColoringPageImage from '../components/ColoringPageImage';
 import ColoringGallery from '../components/ColoringGallery';
 import SwatchPreview from '../components/SwatchPreview';
 import DownloadActions from '../components/DownloadActions';
-import { coloringPageAlt } from '@/lib/alt';
+import { coloringPageAlt, coloringPageIntro } from '@/lib/alt';
 
 import { resolvePath } from '@/lib/content/runtime-index';
 import {
@@ -76,14 +76,15 @@ async function RootHub() {
   ];
   return (
     <div className="container mx-auto px-4 pb-12 lg:px-7">
-      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coloring Pages', url: `${baseUrl}/coloring-pages`, breadcrumb: breadcrumbJsonLd(crumbs) })}
+      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coloring Pages', url: `${baseUrl}/coloring-pages` })}
+      {jsonLdScript(breadcrumbJsonLd(crumbs))}
       <PageBreadcrumb items={crumbs} />
 
       <header className="py-6">
         <span className="eyebrow">Coloring pages</span>
-        <h1 className="mt-2 font-display text-[clamp(36px,4.2vw,52px)] font-semibold">All Coloring Pages</h1>
+        <h1 className="mt-2 font-display text-[clamp(36px,4.2vw,52px)] font-semibold">Free Printable Coloring Pages</h1>
         <p className="mt-2.5 text-lg font-semibold text-ink-soft">
-          Pick a theme and start coloring — every sheet is free to print and download.
+          Free printable coloring pages for kids and grown-ups, sorted by theme. Every page downloads as a PDF for US Letter or A4.
         </p>
       </header>
 
@@ -150,7 +151,7 @@ async function CollectionView({
         <h1 className="font-display text-[clamp(34px,4.2vw,52px)] font-semibold">{c.name} Coloring Pages</h1>
         {leaves.length > 0 && (
           <p className="mt-2 font-display text-base font-semibold text-ink-soft">
-            {leaves.length} free printable {leaves.length === 1 ? 'page' : 'pages'} · download the PDF and print at home
+            {leaves.length} free printable {c.name.toLowerCase()} coloring {leaves.length === 1 ? 'page' : 'pages'} · download the PDF and print at home
           </p>
         )}
         {page === 1 && c.seoDetails && c.description && (
@@ -318,11 +319,8 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
         {/* Info */}
         <div>
           <span className="eyebrow text-red">{subjectName}</span>
-          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{page.title}</h1>
-          <p className="mt-3 text-lg font-semibold text-ink-soft">
-            {page.description ||
-              `A friendly ${subjectName.toLowerCase()} line drawing with bold, easy-to-color outlines — print it at home or color it right here.`}
-          </p>
+          <h1 className="mt-2 font-display text-[clamp(34px,4vw,48px)] font-semibold">{page.title} Coloring Page</h1>
+          <p className="mt-3 text-lg font-semibold text-ink-soft">{coloringPageIntro(page)}</p>
 
           <div className="mt-6 grid grid-cols-2 gap-3.5">
             {specs.map((s) => (

@@ -16,8 +16,8 @@ export default async function ToolsIndex() {
   const docs = await getDocs('tools');
   return (
     <DocIndex
-      title="Tools"
-      subtitle="Turn photos into coloring pages and spark new ideas — all free."
+      title="Free Coloring and Drawing Tools"
+      subtitle="Free coloring and drawing tools are still being built. Until then, print a coloring page or try an easy drawing lesson."
       basePath="/tools"
       docs={docs}
       crumbs={[

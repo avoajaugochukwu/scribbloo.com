@@ -17,7 +17,7 @@ export default async function DrawingIdeasIndex() {
   return (
     <DocIndex
       title="Drawing Ideas"
-      subtitle="Hundreds of things to draw when you need a spark of inspiration."
+      subtitle="Drawing ideas for when you don't know what to draw. Pick a list and start with the first idea. No skill needed."
       basePath="/drawing-ideas"
       docs={docs}
       crumbs={[
