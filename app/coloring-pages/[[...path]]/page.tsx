@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { baseUrl, pageMetadata } from '@/app/metadata';
+import { jsonLdScript, breadcrumbJsonLd } from '@/lib/jsonld';
 import { imageUrl } from '@/lib/images';
 import { isRecent } from '@/lib/utils';
 import PageBreadcrumb, { type CrumbItem } from '@/components/PageBreadcrumb';
@@ -40,22 +41,7 @@ interface PageProps {
   params: Promise<{ path?: string[] }>;
 }
 
-function jsonLd(obj: unknown) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />;
-}
-function breadcrumbJsonLd(items: CrumbItem[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: item.label,
-      item: item.href.startsWith('http') ? item.href : `${baseUrl}${item.href}`,
-    })),
-  };
-}
-function faqPageJsonLd(faqs: SeoDetails['faqs']) {
+function faqPagejsonLdScript(faqs: SeoDetails['faqs']) {
   if (!faqs || faqs.length === 0) return null;
   return {
     '@context': 'https://schema.org',
@@ -89,7 +75,7 @@ async function RootHub() {
   ];
   return (
     <div className="container mx-auto px-4 pb-12 lg:px-7">
-      {jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coloring Pages', url: `${baseUrl}/coloring-pages`, breadcrumb: breadcrumbJsonLd(crumbs) })}
+      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coloring Pages', url: `${baseUrl}/coloring-pages`, breadcrumb: breadcrumbJsonLd(crumbs) })}
       <PageBreadcrumb items={crumbs} />
 
       <header className="py-6">
@@ -154,8 +140,8 @@ async function CollectionView({
 
   return (
     <div className="container mx-auto px-4 pb-12 lg:px-7">
-      {jsonLd(collectionJsonLd)}
-      {jsonLd(breadcrumbJsonLd(crumbs))}
+      {jsonLdScript(collectionJsonLd)}
+      {jsonLdScript(breadcrumbJsonLd(crumbs))}
       <PageBreadcrumb items={crumbs} />
 
       <header className="pt-6 pb-5">
@@ -305,9 +291,9 @@ function LeafView({ leaf, ancestors, related }: Extract<Resolved, { type: 'leaf'
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-12 lg:px-7">
-      {jsonLd({ '@context': 'https://schema.org', '@type': 'ImageObject', name: `${page.title} Coloring Page`, description: page.description || `${page.title} free printable coloring page.`, contentUrl: `${baseUrl}${fullUrl}`, url: `${baseUrl}${leaf.href}` })}
-      {jsonLd(breadcrumbJsonLd(crumbs))}
-      {(() => { const f = faqPageJsonLd(page.seoDetails?.faqs); return f && jsonLd(f); })()}
+      {jsonLdScript({ '@context': 'https://schema.org', '@type': 'ImageObject', name: `${page.title} Coloring Page`, description: page.description || `${page.title} free printable coloring page.`, contentUrl: `${baseUrl}${fullUrl}`, url: `${baseUrl}${leaf.href}` })}
+      {jsonLdScript(breadcrumbJsonLd(crumbs))}
+      {(() => { const f = faqPagejsonLdScript(page.seoDetails?.faqs); return f && jsonLdScript(f); })()}
       <PageBreadcrumb items={crumbs} />
 
       <div className="grid items-start gap-10 py-6 lg:grid-cols-[0.9fr_1.1fr]">
