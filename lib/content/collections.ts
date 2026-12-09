@@ -168,12 +168,19 @@ export async function getSubtreeCount(pathSlugs: string[]): Promise<number> {
   return (await buildIndex()).subtreeCount.get(keyOf(pathSlugs)) ?? 0;
 }
 
-/** The N most recently-added leaves across the entire site (newest first). */
-export async function getRecentLeaves(limit = 8): Promise<Leaf[]> {
+/** The newest leaf from each top-level theme (newest first), so one batch can't fill the list. */
+export async function getNewestPerTheme(limit = 8): Promise<Leaf[]> {
   const idx = await buildIndex();
-  return [...idx.leaves.values()]
-    .sort((a, b) => b.page.createdAt.localeCompare(a.page.createdAt))
-    .slice(0, limit);
+  const seen = new Set<string>();
+  const picks: Leaf[] = [];
+  const newest = [...idx.leaves.values()].sort((a, b) => b.page.createdAt.localeCompare(a.page.createdAt));
+  for (const leaf of newest) {
+    if (seen.has(leaf.pathSlugs[0])) continue;
+    seen.add(leaf.pathSlugs[0]);
+    picks.push(leaf);
+    if (picks.length === limit) break;
+  }
+  return picks;
 }
 
 export async function getAllCollectionNodes(): Promise<CollectionNode[]> {

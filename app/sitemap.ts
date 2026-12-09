@@ -35,7 +35,7 @@ import { getDocs } from '@/lib/content/docs';
  * At >50k URLs, split into a sitemap index via Next's generateSitemaps().
  */
 
-const staticRoutes = ['/privacy-policy', '/terms-of-service'];
+const staticRoutes = ['/about', '/privacy-policy', '/terms-of-service'];
 
 function latestDate(dates: (string | null | undefined)[]): string | undefined {
   return dates.filter((d): d is string => Boolean(d)).sort().at(-1);

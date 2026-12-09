@@ -11,8 +11,8 @@ const navLinks = [
   { href: '/coloring-pages', label: 'Coloring Pages' },
   { href: '/how-to-draw', label: 'How to Draw' },
   { href: '/drawing-ideas', label: 'Drawing Ideas' },
-  { href: '/tools', label: 'Tools' },
   { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
 ];
 
 function isActive(pathname: string, href: string) {

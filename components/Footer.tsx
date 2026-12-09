@@ -6,11 +6,11 @@ const exploreLinks = [
   { href: '/coloring-pages', label: 'Coloring Pages' },
   { href: '/how-to-draw', label: 'How to Draw' },
   { href: '/drawing-ideas', label: 'Drawing Ideas' },
-  { href: '/tools', label: 'Tools' },
   { href: '/blog', label: 'Blog' },
 ];
 
 const helloLinks = [
+  { href: '/about', label: 'About Scribbloo' },
   { href: '/privacy-policy', label: 'Privacy' },
   { href: '/terms-of-service', label: 'Terms' },
 ];
@@ -27,7 +27,7 @@ export function Footer() {
             <BrandMark />
           </Link>
           <p className="mt-3.5 max-w-[34ch] font-semibold text-ink-soft">
-            Free coloring pages, drawing ideas and tools that make creativity easy for every age.
+            Free coloring pages and easy drawing lessons for kids, parents, teachers and anyone with a crayon.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export function Footer() {
             </a>
             .
           </span>
-          <span>Privacy · Terms · Print responsibly 🖍️</span>
+          <span>Free to print. No sign-up.</span>
         </div>
       </div>
     </footer>

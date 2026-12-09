@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { getAllPosts } from '@/lib/content/blog';
 import { imageUrl } from '@/lib/images';
 import { pageMetadata } from '@/app/metadata';
+import { breadcrumbJsonLd, jsonLdScript } from '@/lib/jsonld';
 import { BlogPostCard } from '@/components/BlogPostCard';
 import PageHeading from '@/components/PageHeading';
 
@@ -44,19 +45,25 @@ export default async function BlogIndex() {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      {jsonLdScript(
+        breadcrumbJsonLd([
+          { label: 'Home', href: '/' },
+          { label: 'Blog', href: '/blog' },
+        ]),
+      )}
       <PageHeading
-        title="Blog Posts"
-        subtitle="All our latest articles and updates."
+        title="Drawing Ideas and Coloring Blog"
+        subtitle="Our drawing ideas and coloring blog: what to draw, how to start, and how to turn a photo into a coloring page."
         className="mb-12"
       />
 
-      <main>
+      <div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {cards.map((post) => (
             <BlogPostCard key={post.id} post={post} />
           ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

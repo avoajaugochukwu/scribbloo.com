@@ -1,33 +1,32 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { baseUrl } from '@/app/metadata';
-import { getRootHub, getRecentLeaves } from '@/lib/content/collections';
+import { getRootHub, getNewestPerTheme } from '@/lib/content/collections';
+import { getDocs } from '@/lib/content/docs';
+import { jsonLdScript } from '@/lib/jsonld';
 import { isRecent } from '@/lib/utils';
 import CategoryRail from '@/components/CategoryRail';
 import { HeroArt } from '@/components/heroArt';
 import ColoringPageImage from './coloring-pages/components/ColoringPageImage';
 import { ArrowIcon, SparkleIcon, PaletteIcon, BookIcon, PencilIcon } from '@/components/icons';
 
+const HOME_TITLE = 'Free Printable Coloring Pages and Drawing Tutorials | Scribbloo';
+const HOME_DESCRIPTION =
+  'Free printable coloring pages for kids and grown-ups, plus easy step by step drawing tutorials. Download a PDF, print on Letter or A4, no sign-up.';
+
 export const metadata: Metadata = {
-  title: 'Free Printable Coloring Pages for All Ages | Scribbloo',
-  description:
-    'Download hundreds of free, high-quality printable coloring pages for kids, teens, and adults. New unicorns, animals, mandalas, and more added weekly!',
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: { canonical: baseUrl },
   openGraph: {
-    title: 'Free Printable Coloring Pages for All Ages | Scribbloo',
-    description:
-      'Download hundreds of free, high-quality printable coloring pages for kids, teens, and adults.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: baseUrl,
     siteName: 'Scribbloo',
-    images: [{ url: `${baseUrl}/img/og-image-home.png`, width: 1200, height: 630, alt: 'Scribbloo Coloring Pages Collection' }],
+    images: [{ url: `${baseUrl}/img/og-image-home.png`, width: 1200, height: 630, alt: 'Scribbloo coloring pages' }],
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Printable Coloring Pages for All Ages | Scribbloo',
-    description: 'Download hundreds of free, high-quality printable coloring pages for kids, teens, and adults.',
-  },
-  robots: { index: true, follow: true },
+  twitter: { card: 'summary_large_image', title: HOME_TITLE, description: HOME_DESCRIPTION },
 };
 
 const COLLAGE = [
@@ -45,8 +44,8 @@ const FEATURES = [
     accent: 'text-blue',
     icon: <PencilIcon className="h-16 w-16" />,
     title: 'How to Draw',
-    body: 'Easy step-by-step tutorials for animals, characters, faces and more, one simple shape at a time.',
-    cta: 'Start drawing',
+    body: 'A dog, a dragon, a face. Each lesson starts with circles and lines and ends with a drawing you can color.',
+    cta: 'Pick a lesson',
   },
   {
     href: '/drawing-ideas',
@@ -54,31 +53,35 @@ const FEATURES = [
     accent: 'text-purple',
     icon: <SparkleIcon className="h-16 w-16" />,
     title: 'Drawing Ideas',
-    body: 'Stuck on what to draw? Spin up doodle prompts, themed idea lists and daily challenges.',
-    cta: 'Get inspired',
+    body: 'Blank page, blank mind? Grab a list: cute, easy, creepy, seasonal, or 70 things to draw when bored.',
+    cta: 'Find something to draw',
   },
   {
-    href: '/tools',
+    href: '/coloring-pages/for-adults',
     top: 'bg-teal-t',
     accent: 'text-teal',
     icon: <PaletteIcon className="h-16 w-16" />,
-    title: 'Coloring Tools',
-    body: 'Color online with our browser studio, build custom palettes, or resize pages to print.',
-    cta: 'Open the studio',
+    title: 'For Grown-Ups',
+    body: 'Mandalas, patterns and detailed scenes with small spaces to fill. Good with a cup of tea and fine-tip markers.',
+    cta: 'See detailed pages',
   },
   {
     href: '/blog',
     top: 'bg-orange-t',
     accent: 'text-orange',
     icon: <BookIcon className="h-16 w-16" />,
-    title: 'The Scribbloo Blog',
-    body: 'Tips for teachers and parents, artist spotlights, and the science of why coloring calms us.',
-    cta: 'Read stories',
+    title: 'Blog',
+    body: 'Easy drawing ideas for beginners, holiday doodles, and how to turn a photo into a coloring page.',
+    cta: 'Read the blog',
   },
 ];
 
 export default async function Home() {
-  const [{ themes, counts }, recent] = await Promise.all([getRootHub(), getRecentLeaves(8)]);
+  const [{ themes, counts }, recent, tutorials] = await Promise.all([
+    getRootHub(),
+    getNewestPerTheme(8),
+    getDocs('how-to-draw'),
+  ]);
   const now = Date.now();
   // Each leaf has exactly one top-level ancestor, so summing theme counts = total leaves.
   const totalPages = themes.reduce((sum, t) => sum + (counts.get(t.pathSlugs.join('/')) ?? 0), 0);
@@ -88,7 +91,6 @@ export default async function Home() {
     '@type': 'WebSite',
     name: 'Scribbloo',
     url: baseUrl,
-    // Sitelinks searchbox — lets Google surface our /search directly in results.
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${baseUrl}/search?q={search_term_string}` },
@@ -96,21 +98,28 @@ export default async function Home() {
     },
   };
 
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Scribbloo',
+    url: baseUrl,
+    logo: `${baseUrl}/logo.png`,
+  };
+
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {jsonLdScript(jsonLd)}
+      {jsonLdScript(orgJsonLd)}
 
       {/* ---------------- HERO ---------------- */}
       <section className="relative overflow-hidden">
         <div className="container mx-auto grid items-center gap-10 px-4 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-7 lg:py-16">
           <div className="animate-rise">
-            <span className="eyebrow">Free printable &amp; color-online</span>
+            <span className="eyebrow">Free · print at home · no sign-up</span>
             <h1 className="mt-3 font-display text-[clamp(44px,5.6vw,78px)] font-bold leading-[1.05]">
-              Color outside
-              <br />
-              the{' '}
+              Free{' '}
               <span className="relative whitespace-nowrap">
-                lines
+                printable
                 <svg
                   viewBox="0 0 200 18"
                   preserveAspectRatio="none"
@@ -121,10 +130,12 @@ export default async function Home() {
                   <path d="M3 12 Q40 2 80 10 T160 8 T197 11" stroke="var(--red)" strokeWidth="5" strokeLinecap="round" />
                 </svg>
               </span>
+              <br />
+              coloring pages
             </h1>
             <p className="mt-6 max-w-[34ch] text-xl font-semibold text-ink-soft">
-              Thousands of hand-drawn coloring pages, drawing ideas and tools — for tiny artists, big
-              kids and grown-ups alike.
+              Free printable coloring pages of ducks, dragons, mandalas and more. Pick one, download the
+              PDF, and it&apos;s on the table before the crayons are.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
@@ -134,16 +145,16 @@ export default async function Home() {
                 Browse coloring pages <ArrowIcon className="h-5 w-5" />
               </Link>
               <Link
-                href="/drawing-ideas"
+                href="/how-to-draw"
                 className="pressable shadow-pop inline-flex items-center gap-2 rounded-full border-[2.5px] border-ink bg-cream px-6 py-3.5 font-display text-[17px] font-semibold text-ink"
               >
-                Get inspired ✨
+                Learn to draw
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-6">
-              <Stat value={totalPages > 0 ? `${totalPages}+` : 'Fresh'} label="FREE PAGES" />
-              <Stat value={String(themes.length)} label="BIG THEMES" />
-              <Stat value="All ages" label="0 TO 100" />
+              <Stat value={String(totalPages)} label="FREE PAGES" />
+              <Stat value={String(tutorials.length)} label="DRAWING LESSONS" />
+              <Stat value="Letter + A4" label="PDF SIZES" />
             </div>
           </div>
 
@@ -184,7 +195,7 @@ export default async function Home() {
       {/* ---------------- POPULAR ---------------- */}
       {recent.length > 0 && (
         <section className="container mx-auto px-4 py-12 lg:px-7">
-          <SectionHead eyebrow="Fresh off the press" title="New coloring pages" href="/coloring-pages" linkLabel="View library" />
+          <SectionHead eyebrow="Fresh off the printer" title="Newest coloring pages" href="/coloring-pages" linkLabel="See every page" />
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
             {recent.map((leaf, i) => (
               <ColoringPageImage
@@ -203,7 +214,7 @@ export default async function Home() {
 
       {/* ---------------- MORE WAYS ---------------- */}
       <section className="container mx-auto px-4 py-12 lg:px-7">
-        <SectionHead eyebrow="Beyond the page" title="More ways to make" />
+        <SectionHead eyebrow="More to do" title="Draw, doodle or go detailed" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <Link
@@ -217,7 +228,7 @@ export default async function Home() {
               <div className="p-6">
                 <h3 className="text-[22px] font-semibold">{f.title}</h3>
                 <p className="mt-2 font-semibold text-ink-soft">{f.body}</p>
-                <span className={`link-arrow mt-3.5 ${f.accent}`}>
+                <span className="link-arrow mt-3.5 text-ink">
                   {f.cta} <ArrowIcon className="h-5 w-5" />
                 </span>
               </div>
@@ -229,11 +240,11 @@ export default async function Home() {
       {/* ---------------- CTA BAND ---------------- */}
       <section className="container mx-auto px-4 py-12 lg:px-7">
         <div className="dotgrid relative overflow-hidden rounded-[var(--radius-xl)] border-[3px] border-ink bg-cream p-12 text-center">
-          <span className="eyebrow">No app, no signup</span>
-          <h2 className="mt-3 font-display text-[clamp(32px,4vw,50px)] font-semibold">Ready, set, color!</h2>
+          <span className="eyebrow">No app, no sign-up</span>
+          <h2 className="mt-3 font-display text-[clamp(32px,4vw,50px)] font-semibold">Rainy afternoon? Sorted.</h2>
           <p className="mx-auto mt-3.5 max-w-[46ch] text-lg font-semibold text-ink-soft">
-            Pick a page, print it or color it online in seconds. Brand-new artwork added every single
-            week.
+            Pick a page, hit Download PDF, print. Simple pages for small hands, detailed ones for
+            grown-ups, all free.
           </p>
           <Link
             href="/coloring-pages"
